@@ -1,0 +1,39 @@
+{
+  "name": "Portal Sindical",
+  "version": "1.0.0",
+  "description": "Portal web de comunicación oficial para sindicato con WordPress",
+  "author": "Equipo de Desarrollo",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "wordpress",
+    "theme",
+    "sindicato",
+    "comunicados",
+    "estatutos",
+    "responsive"
+  ],
+  "homepage": "https://ejemplo.com/portal-sindical",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usuario/portal-sindical.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usuario/portal-sindical/issues",
+    "email": "soporte@sindicato.org"
+  },
+  "engines": {
+    "php": ">=7.4",
+    "wordpress": ">=5.8"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"No test specified\"",
+    "build": "echo \"No build process specified\""
+  },
+  "config": {
+    "theme_name": "Portal Sindical",
+    "theme_uri": "https://ejemplo.com/portal-sindical",
+    "author_uri": "https://ejemplo.com",
+    "text_domain": "portal-sindical"
+  }
+}
