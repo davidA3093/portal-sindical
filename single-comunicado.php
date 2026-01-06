@@ -25,11 +25,11 @@ get_header();
                             <?php if ($numero) : ?>
                                 <p style="margin: 0; opacity: 0.9; font-size: 0.875rem;">Comunicado No. <?php echo esc_html($numero); ?></p>
                             <?php endif; ?>
-                            <h1 style="color: white; margin: 0.5rem 0;"><?php the_title(); ?></h1>
+                            <h1 style="color: white; margin: 0.5rem 0; word-wrap: break-word; overflow-wrap: break-word;"><?php the_title(); ?></h1>
                             <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
-                                <span><i class="far fa-calendar"></i> <?php echo get_the_date('d/m/Y'); ?></span>
+                                <span><i class="far fa-calendar"></i> <?php echo portal_sindical_format_date_es(get_the_date('Y-m-d')); ?></span>
                                 <?php if ($fecha_efectiva) : ?>
-                                    <span><i class="fas fa-calendar-check"></i> Efectivo: <?php echo date('d/m/Y', strtotime($fecha_efectiva)); ?></span>
+                                    <span><i class="fas fa-calendar-check"></i> Efectivo: <?php echo portal_sindical_format_date_es($fecha_efectiva); ?></span>
                                 <?php endif; ?>
                                 <span><i class="far fa-user"></i> <?php the_author(); ?></span>
                             </div>

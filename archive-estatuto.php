@@ -85,7 +85,7 @@ get_header();
                                     <?php if ($numero) : ?>
                                         <span><?php echo esc_html($numero); ?></span> |
                                     <?php endif; ?>
-                                    <span>Vigencia: <?php echo $fecha_vigencia ? date('d/m/Y', strtotime($fecha_vigencia)) : 'N/A'; ?></span>
+                                    <span>Vigencia: <?php echo $fecha_vigencia ? portal_sindical_format_date_es($fecha_vigencia) : 'N/A'; ?></span>
                                     <span class="badge <?php echo $badge_class; ?>"><?php echo $estado_texto; ?></span>
                                 </div>
                                 <p style="margin-top: 0.5rem; color: var(--color-gray);">

@@ -70,7 +70,7 @@ get_header();
                             </div>
                             <div class="card-body">
                                 <div class="card-meta">
-                                    <span><i class="far fa-calendar"></i> <?php echo get_the_date('d/m/Y'); ?></span>
+                                    <span><i class="far fa-calendar"></i> <?php echo portal_sindical_format_date_es(get_the_date('Y-m-d')); ?></span>
                                     <?php
                                     $numero = get_post_meta(get_the_ID(), '_numero_comunicado', true);
                                     if ($numero) :

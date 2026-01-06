@@ -15,6 +15,9 @@ if (!defined('ABSPATH')) {
  * Configuración del tema
  */
 function portal_sindical_setup() {
+    // Configurar idioma español de México para fechas
+    setlocale(LC_TIME, 'es_MX.UTF-8', 'es_MX', 'Spanish_Mexican', 'Spanish_Mexico', 'Spanish');
+    
     // Soporte para título del sitio
     add_theme_support('title-tag');
     

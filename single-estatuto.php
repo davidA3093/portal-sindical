@@ -27,7 +27,7 @@ get_header();
                             <?php if ($numero) : ?>
                                 <p style="margin: 0; opacity: 0.9; font-size: 0.875rem;"><?php echo esc_html($numero); ?></p>
                             <?php endif; ?>
-                            <h1 style="color: white; margin: 0.5rem 0;"><?php the_title(); ?></h1>
+                            <h1 style="color: white; margin: 0.5rem 0; word-wrap: break-word; overflow-wrap: break-word;"><?php the_title(); ?></h1>
                         </div>
                         <div>
                             <?php
@@ -52,20 +52,20 @@ get_header();
                     <?php if ($fecha_vigencia) : ?>
                         <div>
                             <strong style="color: var(--color-gray);">Fecha de Vigencia:</strong><br>
-                            <span><?php echo date('d/m/Y', strtotime($fecha_vigencia)); ?></span>
+                            <span><?php echo portal_sindical_format_date_es($fecha_vigencia); ?></span>
                         </div>
                     <?php endif; ?>
                     
                     <?php if ($fecha_modificacion) : ?>
                         <div>
                             <strong style="color: var(--color-gray);">Última Modificación:</strong><br>
-                            <span><?php echo date('d/m/Y', strtotime($fecha_modificacion)); ?></span>
+                            <span><?php echo portal_sindical_format_date_es($fecha_modificacion); ?></span>
                         </div>
                     <?php endif; ?>
                     
                     <div>
                         <strong style="color: var(--color-gray);">Publicado:</strong><br>
-                        <span><?php echo get_the_date('d/m/Y'); ?></span>
+                        <span><?php echo portal_sindical_format_date_es(get_the_date('Y-m-d')); ?></span>
                     </div>
                     
                     <?php
