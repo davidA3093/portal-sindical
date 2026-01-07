@@ -60,11 +60,11 @@ get_header();
                     ?>
                     <article class="card">
                         <div class="card-header">
-                            <h3><?php the_title(); ?></h3>
+                            <h3 title="<?php echo esc_attr(get_the_title()); ?>"><?php echo esc_html(portal_sindical_truncate_text(get_the_title(), 80)); ?></h3>
                         </div>
                         <div class="card-body">
                             <div class="card-meta">
-                                <span><i class="far fa-calendar"></i> <?php echo get_the_date(); ?></span>
+                                <span><i class="far fa-calendar"></i> <?php echo portal_sindical_format_date_es(get_the_date('Y-m-d')); ?></span>
                                 <span><?php echo portal_sindical_get_priority_badge(get_the_ID()); ?></span>
                             </div>
                             <p><?php echo wp_trim_words(get_the_excerpt(), 20); ?></p>

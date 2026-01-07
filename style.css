@@ -371,6 +371,8 @@ a:hover {
     word-wrap: break-word;
     overflow-wrap: break-word;
     word-break: break-word;
+    hyphens: auto;
+    line-height: 1.4;
 }
 
 .card-body {
@@ -383,11 +385,16 @@ a:hover {
     margin-bottom: var(--spacing-sm);
     font-size: 0.875rem;
     color: var(--color-gray);
+    flex-wrap: wrap;
 }
 
 .card-meta span {
     display: flex;
     align-items: center;
+    gap: 0.25rem;
+    word-break: break-word;
+    max-width: 100%;
+}
     gap: 0.25rem;
 }
 

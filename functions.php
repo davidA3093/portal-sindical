@@ -498,6 +498,44 @@ add_action('wp_ajax_search_content', 'portal_sindical_search_content');
 add_action('wp_ajax_nopriv_search_content', 'portal_sindical_search_content');
 
 /**
+ * Formatear fechas en español
+ */
+function portal_sindical_format_date_es($date) {
+    if (empty($date)) {
+        return '';
+    }
+    
+    // Convertir la fecha a timestamp
+    $timestamp = strtotime($date);
+    if (!$timestamp) {
+        return $date; // Si no se puede convertir, devolver la fecha original
+    }
+    
+    // Nombres de meses en español
+    $meses = array(
+        1 => 'enero', 2 => 'febrero', 3 => 'marzo', 4 => 'abril',
+        5 => 'mayo', 6 => 'junio', 7 => 'julio', 8 => 'agosto',
+        9 => 'septiembre', 10 => 'octubre', 11 => 'noviembre', 12 => 'diciembre'
+    );
+    
+    $dia = date('j', $timestamp);
+    $mes = $meses[(int)date('n', $timestamp)];
+    $año = date('Y', $timestamp);
+    
+    return "$dia de $mes de $año";
+}
+
+/**
+ * Truncar texto y agregar puntos suspensivos
+ */
+function portal_sindical_truncate_text($text, $max_length = 50, $append = '...') {
+    if (mb_strlen($text) <= $max_length) {
+        return $text;
+    }
+    return mb_substr($text, 0, $max_length) . $append;
+}
+
+/**
  * Modificar el excerpt length
  */
 function portal_sindical_excerpt_length($length) {

@@ -66,7 +66,7 @@ get_header();
                         ?>
                         <article class="card">
                             <div class="card-header">
-                                <h3><?php the_title(); ?></h3>
+                                <h3 title="<?php echo esc_attr(get_the_title()); ?>"><?php echo esc_html(portal_sindical_truncate_text(get_the_title(), 80)); ?></h3>
                             </div>
                             <div class="card-body">
                                 <div class="card-meta">
@@ -75,7 +75,7 @@ get_header();
                                     $numero = get_post_meta(get_the_ID(), '_numero_comunicado', true);
                                     if ($numero) :
                                         ?>
-                                        <span><i class="fas fa-hashtag"></i> <?php echo esc_html($numero); ?></span>
+                                        <span title="<?php echo esc_attr($numero); ?>"><i class="fas fa-hashtag"></i> <?php echo esc_html(portal_sindical_truncate_text($numero, 20)); ?></span>
                                     <?php endif; ?>
                                 </div>
                                 <div style="margin: 1rem 0;">
