@@ -394,6 +394,9 @@ function portal_sindical_enqueue_scripts() {
         // Firebase Auth Handler
         wp_enqueue_script('portal-sindical-firebase', get_template_directory_uri() . '/assets/js/firebase-auth.js', array('firebase-app', 'firebase-auth'), '1.0.0', true);
         
+        // Script para páginas protegidas
+        wp_enqueue_script('portal-sindical-protected', get_template_directory_uri() . '/assets/js/protected-pages.js', array('firebase-app', 'firebase-auth', 'portal-sindical-firebase'), '1.0.0', true);
+        
         // Pasar configuración de Firebase a JavaScript
         if (defined('FIREBASE_API_KEY')) {
             wp_localize_script('portal-sindical-firebase', 'firebaseConfig', array(
@@ -411,6 +414,9 @@ function portal_sindical_enqueue_scripts() {
     
     // Scripts
     wp_enqueue_script('portal-sindical-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), '1.0.0', true);
+    
+    // Script de accesibilidad
+    wp_enqueue_script('portal-sindical-accessibility', get_template_directory_uri() . '/assets/js/accessibility.js', array(), '1.0.0', true);
     
     // Pasar datos a JavaScript
     wp_localize_script('portal-sindical-main', 'portalSindical', array(
