@@ -64,6 +64,12 @@
                         'fallback_cb'    => false,
                     ));
                     ?>
+                    <div class="user-menu">
+                        <a href="<?php echo home_url('/login'); ?>" class="login-btn" id="userLoginBtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="login-text">Iniciar Sesión</span>
+                        </a>
+                    </div>
                 </nav>
             </div>
         </div>

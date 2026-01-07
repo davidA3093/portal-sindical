@@ -41,3 +41,26 @@ define('CACHE_DURATION', 3600); // 1 hora en segundos
  */
 define('MAX_PDF_SIZE', 10485760); // 10 MB en bytes
 define('ALLOWED_PDF_TYPES', 'pdf');
+
+/**
+ * Configuración de Firebase Authentication
+ * 
+ * INSTRUCCIONES:
+ * 1. Ve a Firebase Console: https://console.firebase.google.com/
+ * 2. Crea un proyecto o selecciona uno existente
+ * 3. Ve a Project Settings > General
+ * 4. En "Your apps", agrega una aplicación web
+ * 5. Copia las credenciales de Firebase Config y pégalas abajo
+ * 6. Habilita Authentication > Sign-in method > Email/Password y Google
+ */
+define('FIREBASE_API_KEY', 'TU_API_KEY_AQUI');
+define('FIREBASE_AUTH_DOMAIN', 'tu-proyecto.firebaseapp.com');
+define('FIREBASE_PROJECT_ID', 'tu-proyecto-id');
+define('FIREBASE_STORAGE_BUCKET', 'tu-proyecto.appspot.com');
+define('FIREBASE_MESSAGING_SENDER_ID', '123456789012');
+define('FIREBASE_APP_ID', '1:123456789012:web:abcdef123456');
+define('FIREBASE_MEASUREMENT_ID', 'G-XXXXXXXXXX'); // Opcional
+
+// Configuración de autenticación
+define('FIREBASE_AUTH_ENABLED', true);
+define('FIREBASE_REDIRECT_URL', home_url('/'));

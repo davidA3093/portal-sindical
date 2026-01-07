@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Cargar configuración personalizada si existe
+if (file_exists(get_template_directory() . '/config.php')) {
+    require_once get_template_directory() . '/config.php';
+}
+
 /**
  * Configuración del tema
  */
@@ -378,6 +383,32 @@ function portal_sindical_enqueue_scripts() {
     // Font Awesome para iconos
     wp_enqueue_style('font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css', array(), '6.4.0');
     
+    // Firebase SDK (solo si está habilitado en config)
+    if (defined('FIREBASE_AUTH_ENABLED') && FIREBASE_AUTH_ENABLED) {
+        // Firebase App (Core)
+        wp_enqueue_script('firebase-app', 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js', array(), '9.22.0', false);
+        
+        // Firebase Auth
+        wp_enqueue_script('firebase-auth', 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js', array('firebase-app'), '9.22.0', false);
+        
+        // Firebase Auth Handler
+        wp_enqueue_script('portal-sindical-firebase', get_template_directory_uri() . '/assets/js/firebase-auth.js', array('firebase-app', 'firebase-auth'), '1.0.0', true);
+        
+        // Pasar configuración de Firebase a JavaScript
+        if (defined('FIREBASE_API_KEY')) {
+            wp_localize_script('portal-sindical-firebase', 'firebaseConfig', array(
+                'apiKey' => FIREBASE_API_KEY,
+                'authDomain' => FIREBASE_AUTH_DOMAIN,
+                'projectId' => FIREBASE_PROJECT_ID,
+                'storageBucket' => FIREBASE_STORAGE_BUCKET,
+                'messagingSenderId' => FIREBASE_MESSAGING_SENDER_ID,
+                'appId' => FIREBASE_APP_ID,
+                'measurementId' => defined('FIREBASE_MEASUREMENT_ID') ? FIREBASE_MEASUREMENT_ID : '',
+                'redirectUrl' => defined('FIREBASE_REDIRECT_URL') ? FIREBASE_REDIRECT_URL : home_url('/')
+            ));
+        }
+    }
+    
     // Scripts
     wp_enqueue_script('portal-sindical-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), '1.0.0', true);
     
@@ -590,3 +621,101 @@ function portal_sindical_admin_styles() {
     </style>';
 }
 add_action('admin_head', 'portal_sindical_admin_styles');
+
+/**
+ * Crear página de login automáticamente
+ */
+function portal_sindical_create_login_page() {
+    // Verificar si Firebase está habilitado
+    if (!defined('FIREBASE_AUTH_ENABLED') || !FIREBASE_AUTH_ENABLED) {
+        return;
+    }
+    
+    // Buscar si ya existe una página con el template de login
+    $pages = get_pages(array(
+        'meta_key' => '_wp_page_template',
+        'meta_value' => 'page-login.php'
+    ));
+    
+    // Si no existe, crear la página
+    if (empty($pages)) {
+        $page_id = wp_insert_post(array(
+            'post_title'    => 'Login',
+            'post_content'  => '',
+            'post_status'   => 'publish',
+            'post_type'     => 'page',
+            'post_name'     => 'login'
+        ));
+        
+        if ($page_id && !is_wp_error($page_id)) {
+            update_post_meta($page_id, '_wp_page_template', 'page-login.php');
+        }
+    }
+}
+add_action('after_switch_theme', 'portal_sindical_create_login_page');
+
+/**
+ * Redirigir wp-login.php a la página de login personalizada (solo para front-end)
+ * NOTA: Esta función está deshabilitada temporalmente para evitar bucles
+ */
+function portal_sindical_redirect_to_custom_login() {
+    return; // Deshabilitado temporalmente
+    
+    // Solo si Firebase está habilitado
+    if (!defined('FIREBASE_AUTH_ENABLED') || !FIREBASE_AUTH_ENABLED) {
+        return;
+    }
+    
+    // Solo si estamos en wp-login.php
+    global $pagenow;
+    if ($pagenow !== 'wp-login.php') {
+        return;
+    }
+    
+    // Permitir logout
+    if (isset($_GET['action']) && $_GET['action'] === 'logout') {
+        return;
+    }
+    
+    // Permitir reseteo de contraseña desde el admin
+    if (isset($_GET['action']) && $_GET['action'] === 'lostpassword') {
+        return;
+    }
+    
+    // Permitir acciones de registro desde el admin
+    if (isset($_GET['action']) && $_GET['action'] === 'register') {
+        return;
+    }
+    
+    // Obtener la página de login personalizada
+    $login_page = home_url('/login/');
+    
+    // Solo redirigir si no estamos ya en la página de login
+    if ($_SERVER['REQUEST_URI'] !== '/login/') {
+        wp_safe_redirect($login_page);
+        exit;
+    }
+}
+// add_action('login_init', 'portal_sindical_redirect_to_custom_login'); // Deshabilitado temporalmente
+
+/**
+ * Redirigir la URL de registro de WordPress
+ */
+function portal_sindical_redirect_registration() {
+    if (!defined('FIREBASE_AUTH_ENABLED') || !FIREBASE_AUTH_ENABLED) {
+        return home_url('/wp-login.php?action=register');
+    }
+    return home_url('/login/');
+}
+add_filter('register_url', 'portal_sindical_redirect_registration');
+
+/**
+ * Redirigir la URL de recuperación de contraseña
+ */
+function portal_sindical_redirect_password_reset() {
+    if (!defined('FIREBASE_AUTH_ENABLED') || !FIREBASE_AUTH_ENABLED) {
+        return home_url('/wp-login.php?action=lostpassword');
+    }
+    return home_url('/login/');
+}
+add_filter('lostpassword_url', 'portal_sindical_redirect_password_reset');

@@ -49,6 +49,18 @@
     .card-footer .btn {
         width: 100%;
     }
+    
+    .login-btn .login-text {
+        display: none;
+    }
+    
+    .user-menu {
+        margin-left: 0.5rem;
+    }
+    
+    .login-btn {
+        padding: 0.5rem;
+    }
 }
 
 /* ==========================================================================
